@@ -122,11 +122,11 @@
     new MutationObserver(function () {
         if (scheduled) return;
         scheduled = true;
-        requestAnimationFrame(function () {
+        setTimeout(function () {
             scheduled = false;
             personalizePage();
-        });
-    }).observe(document.body, { childList: true, subtree: true });
+        }, 30);
+    }).observe(document.documentElement, { childList: true, subtree: true });
 
     personalizePage();
 
